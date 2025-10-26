@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dataset Details</title>
+
+<style>
+/* ======= COLOR PALETTE =======
+   Primary: #009688 (Teal)
+   Dark: #00695C
+   Accent: #26A69A
+   Light: #E0F2F1
+   Background: #FAFAFA
+================================ */
+
+/* ==== Base Styles ==== */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background: #FAFAFA;
+  color: #222;
+}
+a { text-decoration: none; color: #00695C; }
+a:hover { text-decoration: underline; }
+
+/* ==== Top Bar ==== */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #009688;
+  padding: 12px 25px;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.logo {
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: white;
+}
+.topbar nav a {
+  margin: 0 10px;
+  color: #E0F2F1;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.topbar nav a:hover {
+  color: white;
+}
+.topbar .btn {
+  margin-left: 15px;
+  padding: 6px 14px;
+  cursor: pointer;
+  background: #00695C;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.topbar .btn:hover {
+  background: #004D40;
+}
+
+/* ==== Layout ==== */
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* ==== Dataset Header ==== */
+.dataset-header {
+  padding: 25px 10px;
+  border-bottom: 2px solid #E0F2F1;
+}
+.dataset-header .author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+  font-size: 0.95rem;
+}
+.dataset-header .author img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.dataset-header .title {
+  font-size: 1.8rem;
+  margin: 10px 0 5px;
+  color: #00695C;
+}
+.dataset-header .subtitle {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+.actions {
+  margin-top: 10px;
+}
+.actions .btn {
+  margin-right: 10px;
+  padding: 8px 16px;
+  border: 1px solid #B2DFDB;
+  background: #E0F2F1;
+  color: #00695C;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.actions .btn:hover {
+  background: #B2DFDB;
+}
+.actions .btn-download {
+  background: #009688;
+  color: #fff;
+  border: none;
+}
+.actions .btn-download:hover {
+  background: #00796B;
+}
+
+/* ==== Tabs ==== */
+.tabs ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  border-bottom: 2px solid #E0F2F1;
+}
+.tabs li {
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #555;
+  font-weight: 500;
+}
+.tabs li.active {
+  border-bottom: 3px solid #009688;
+  font-weight: bold;
+  color: #009688;
+}
+
+/* ==== Tab Content ==== */
+.tab-content {
+  margin-top: 20px;
+  padding-bottom: 30px;
+}
+.tab-content.hidden {
+  display: none;
+}
+.tab-content h2 {
+  color: #00695C;
+}
+.tab-content h3 {
+  color: #009688;
+  margin-top: 20px;
+}
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.preview-table th, .preview-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+.preview-table th {
+  background: #009688;
+  color: white;
+}
+.preview-table tr:nth-child(even) {
+  background: #F1F8F6;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 768px) {
+  .tabs ul {
+    flex-wrap: wrap;
+  }
+  .actions .btn {
+    margin-bottom: 8px;
+  }
+}
+</style>
+</head>
+
+<body class="dataset-details">
+
+<!-- ===== Top Navigation ===== -->
+<header class="topbar">
+  <div class="logo">MediLink</div>
+  <nav>
+    <a href="institution.html">Home</a>
+    <a href="datasets.html" class="active">Datasets</a>
+    <a href="dashboard.html">Dashboard</a>
+    <button class="btn logout" onclick="window.location='index.html'">Logout</button>
+  </nav>
+</header>
+
+<!-- ===== Main Content ===== -->
+<main class="container">
+  <section class="dataset-header">
+    <div class="author">
+      <span class="name">Dr. Jane Researcher</span>
+      <span class="updated">• Updated 7 hours ago</span>
+    </div>
+
+    <h1 class="title">Healthcare Dataset</h1>
+    <p class="subtitle">Anonymized healthcare dataset for predictive modeling</p>
+
+    <div class="actions">
+      <button class="btn">⭐ 167</button>
+      <button class="btn">Code</button>
+      <button class="btn btn-download">Download</button>
+      <button class="btn">Request Access</button>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="tabs">
+    <ul>
+      <li class="active" data-tab="data-card">Data Card</li>
+      <li data-tab="code">Code</li>
+      <li data-tab="discussion">Discussion</li>
+      <li data-tab="suggestions">Suggestions</li>
+    </ul>
+  </section>
+
+  <!-- Tab Contents -->
+  <section class="tab-content" id="data-card">
+    <h2>About Dataset</h2>
+    <p>This dataset contains anonymized patient metrics from multiple institutions,
+       filtered to protect privacy. Ideal for machine learning experiments.</p>
+
+    <h3>License</h3>
+    <p>Creative Commons Attribution 4.0</p>
+
+    <h3>Sample Preview</h3>
+    <table class="preview-table">
+      <thead>
+        <tr><th>PatientID</th><th>Age</th><th>Diagnosis</th><th>Outcome</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>XXXX1</td><td>45</td><td>Diabetes</td><td>Improved</td></tr>
+        <tr><td>XXXX2</td><td>61</td><td>Heart Disease</td><td>Stable</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="tab-content hidden" id="code">
+    <p>Code snippets, notebooks, or example analyses will appear here.</p>
+  </section>
+
+  <section class="tab-content hidden" id="discussion">
+    <p>Threaded comments / Q&A go here.</p>
+  </section>
+
+  <section class="tab-content hidden" id="suggestions">
+    <p>Suggested improvements or related datasets.</p>
+  </section>
+</main>
+
+<script>
+/* ==== Tab Switching Logic ==== */
+document.querySelectorAll('.tabs li').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tabs li').forEach(li => li.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.remove('hidden');
+  });
+});
+</script>
+
+</body>
+</html>

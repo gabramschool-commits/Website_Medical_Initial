@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Provider Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* ==== Base Reset ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: #f5fafa;
+      color: #223;
+    }
+
+    /* ==== Sidebar ==== */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #008080, #007373);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      box-shadow: 3px 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar h2 {
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .sidebar a {
+      color: #e0f2f1;
+      text-decoration: none;
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    /* ==== Main Section ==== */
+    .main {
+      flex: 1;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==== Topbar ==== */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      background: #fff;
+      padding: 15px 25px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .topbar span {
+      margin-right: 15px;
+      font-weight: 600;
+      color: #004d4d;
+    }
+
+    .topbar a {
+      background: #008080;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .topbar a:hover {
+      background: #006d6d;
+    }
+
+    /* ==== Dashboard Layout ==== */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+      flex: 1;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    h3 {
+      margin-bottom: 15px;
+      color: #006d6d;
+      font-size: 1.2rem;
+      border-left: 4px solid #009999;
+      padding-left: 10px;
+    }
+
+    /* ==== Search Box ==== */
+    .search-box {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px 0 0 6px;
+      outline: none;
+    }
+
+    .search-box button {
+      background: #008080;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .search-box button:hover {
+      background: #006d6d;
+    }
+
+    /* ==== Table ==== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    table th, table td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table th {
+      background: #e0f2f1;
+      color: #004d4d;
+    }
+
+    table td a {
+      color: #008080;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ==== Stats ==== */
+    .stats {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .stat-box h4 {
+      font-size: 1.6rem;
+      color: #008080;
+      margin-bottom: 6px;
+    }
+
+    /* ==== Analytics Preview ==== */
+    .analytics-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .analytics-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .analytics-card h4 {
+      color: #006d6d;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .analytics-card canvas {
+      margin-top: 10px;
+      width: 100%;
+      height: 200px;
+    }
+
+    /* ==== Buttons ==== */
+    .buttons button {
+      background: #008080;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-right: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .buttons button:hover {
+      background: #006d6d;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Han.AI</h2>
+    <a href="#" class="active">🏠 Dashboard</a>
+    <a href="#">👥 Patients</a>
+    <a href="#">📅 Appointments</a>
+    <a href="#">📊 Reports</a>
+    <a href="#">🔔 Notifications</a>
+    <a href="#">⚙️ Settings</a>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <span>Dr. Smith</span>
+      <a href="index.html">Logout</a>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+      <!-- Left Card -->
+      <div class="card">
+        <h3>Patient Search & Add</h3>
+        <div class="search-box">
+          <input type="text" placeholder="Search patient by name or ID">
+          <button>Add New Patient</button>
+        </div>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Last Visit</th>
+            <th>Condition</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <td>John Doe</td>
+            <td>35</td>
+            <td>05/10/2024</td>
+            <td>Flu</td>
+            <td><a href="john-doe.html">View</a></td>
+          </tr>
+          <tr>
+            <td>Jane Smith</td>
+            <td>42</td>
+            <td>05/12/2024</td>
+            <td>Diabetes</td>
+            <td><a href="#">View</a></td>
+          </tr>
+          <tr>
+            <td>Michael Brown</td>
+            <td>28</td>
+            <td>02/20/2024</td>
+            <td>Hypertension</td>
+            <td><a href="#">View</a></td>
+          </tr>
+        </table>
+
+        <div class="buttons">
+          <button>Add Diagnosis</button>
+          <button>Add Prescription</button>
+        </div>
+      </div>
+
+      <!-- Right Side: Stats and Analytics -->
+      <div class="stats">
+        <div class="stat-box">
+          <h4>250</h4>
+          <p>Active Patients</p>
+        </div>
+        <div class="stat-box">
+          <h4>3</h4>
+          <p>Upcoming Appointments</p>
+        </div>
+
+        <!-- Analytics Preview -->
+        <div class="analytics-card" onclick="window.location='analytics.html'">
+          <h4>📈 Weekly Visit Trends</h4>
+          <canvas id="visitChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js Animation -->
+  <script>
+    const ctx = document.getElementById('visitChart');
+    const visitChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Patient Visits',
+          data: [12, 19, 15, 23, 17, 25, 30],
+          borderColor: '#008080',
+          backgroundColor: 'rgba(0, 128, 128, 0.15)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#009999',
+          pointRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        animation: {
+          duration: 1800,
+          easing: 'easeOutQuart'
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, ticks: { stepSize: 5 } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

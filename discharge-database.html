@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>John Doe - Discharge Summaries</title>
+  <style>
+    :root {
+      --teal-dark: #006d6d;
+      --teal-medium: #008080;
+      --teal-light: #a8e6e6;
+      --teal-bg: #f0fafa;
+      --accent: #0f9898;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: var(--teal-bg);
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 270px;
+      background: var(--teal-dark);
+      color: var(--white);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 4px 0 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar h1 {
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .sidebar nav a {
+      display: block;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar nav a:hover {
+      background: var(--accent);
+    }
+
+    .back-btn {
+      background: var(--teal-medium);
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 40px 60px;
+      background: var(--teal-bg);
+      overflow-y: auto;
+    }
+
+    h2 {
+      color: var(--teal-dark);
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .discharge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+
+    .discharge-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      border-left: 6px solid var(--teal-medium);
+      transition: transform 0.2s ease;
+      animation: slideUp 0.4s ease;
+    }
+
+    .discharge-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .discharge-card h3 {
+      margin-top: 0;
+      color: var(--teal-dark);
+      font-size: 1.3rem;
+    }
+
+    .discharge-card p {
+      margin: 10px 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    strong {
+      color: var(--teal-dark);
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h1>Han.AI</h1>
+      <nav>
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="patients.html">👥 Patients</a>
+        <a href="appointments.html">📅 Appointments</a>
+        <a href="prescriptions.html">💊 Prescriptions</a>
+        <a href="discharge.html" style="background: var(--accent);">📄 Discharge Summaries</a>
+        <a href="soap.html">🩺 SOAP Notes</a>
+        <a href="provider.html">👨‍⚕️ Provider Info</a>
+      </nav>
+    </div>
+    <button class="back-btn" onclick="window.location.href='john-doe.html'">← Back</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>John Doe - Discharge Summaries</h2>
+    <div class="discharge-grid">
+      <div class="discharge-card">
+        <h3>May 15, 2024</h3>
+        <p><strong>Diagnosis:</strong> Viral Flu</p>
+        <p><strong>Treatment:</strong> Antivirals, hydration</p>
+        <p><strong>Discharge Instructions:</strong> Rest, fluids, OTC pain relievers</p>
+      </div>
+
+      <div class="discharge-card">
+        <h3>February 5, 2021</h3>
+        <p><strong>Diagnosis:</strong> Hypertension</p>
+        <p><strong>Treatment:</strong> Amlodipine</p>
+        <p><strong>Discharge Instructions:</strong> Low salt diet, follow-up in 2 weeks</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

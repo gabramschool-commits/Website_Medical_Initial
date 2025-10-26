@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Han.AI — Speak Naturally. Record Perfectly.</title>
+
+  <style>
+    :root {
+      --teal-700: #00897B;
+      --teal-800: #00796B;
+      --teal-900: #004D40;
+      --mint: #E0F2F1;
+      --accent: #00A79B;
+      --white: #ffffff;
+      --text: #002B27;
+      --gray: #F7F9F8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ---------- HEADER ---------- */
+    /* =========================
+   HEADER STYLING — TEAL THEME
+   ========================= */
+.navbar {
+  width: 100%;
+  background: linear-gradient(135deg, #00897B 0%, #00796B 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.nav-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand h1 {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: white;
+  padding: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #b2dfdb;
+  transform: translateY(-2px);
+}
+
+.nav-actions .btn-primary {
+  background: #ffffff;
+  color: #00796B;
+  border: none;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-actions .btn-primary:hover {
+  background: #004d40;
+  color: #ffffff;
+}
+
+/* Scroll shrink effect */
+.navbar.scrolled {
+  background: linear-gradient(135deg, #00796B 0%, #004D40 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  padding: 0.4rem 0;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-container {
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      border-radius: 48px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 72px;
+      padding-bottom: 24px;
+      background-color: var(--teal-900);
+      box-shadow: 0 32px 80px rgba(0, 77, 64, 0.12);
+      margin-left: -6%;
+      margin-right: -6%;
+      isolation: isolate;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg,
+        rgba(0, 137, 123, 0.92) 0%,
+        rgba(0, 121, 107, 0.75) 50%,
+        rgba(0, 121, 107, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .hero-left {
+      flex: 1;
+      color: #fff;
+      max-width: 50%;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .kicker {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      width: fit-content;
+    }
+
+    h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    p.lead {
+      font-size: 1.15rem;
+      opacity: 0.95;
+      max-width: 540px;
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--teal-900);
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      transition: transform .12s ease;
+      width: fit-content;
+    }
+
+    .btn-primary:hover { transform: translateY(-4px); }
+
+    .small-muted {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 30px;
+    }
+
+    .hero-right {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .doctor {
+      position: relative;
+      z-index: 5;
+      height: 550px;
+      object-fit: contain;
+      transform: translate(12%, 60px);
+      filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.25));
+    }
+
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 10%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle at center, rgba(0, 150, 136, 0.35), transparent 70%);
+      filter: blur(70px);
+      z-index: 1;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section.features, section.analytics, section.potential {
+      padding: 100px 12%;
+      text-align: center;
+    }
+
+    section.features { background: var(--gray); }
+
+    section h2, section h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    section h2 { color: var(--teal-900); }
+    section h3 { color: #fff; }
+
+    section p.section-desc {
+      color: rgba(0, 0, 0, 0.7);
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 60px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-card h3 { color: var(--teal-800); margin-bottom: 12px; }
+    .feature-card p { color: rgba(0, 0, 0, 0.7); }
+
+    /* ---------- ANALYTICS ---------- */
+    section.analytics {
+      background: linear-gradient(180deg, var(--teal-900), #005e53);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .analytics-stats {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 80px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-desc { font-size: 1rem; opacity: 0.9; }
+
+    /* ---------- POTENTIAL ---------- */
+    section.potential { background: #fff; }
+
+    .cta-secondary {
+      margin-top: 40px;
+      background: linear-gradient(180deg, var(--teal-700), var(--teal-800));
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 6px 18px rgba(0, 137, 123, 0.15);
+      transition: all .2s ease;
+    }
+
+    .cta-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 137, 123, 0.25);
+    }
+
+    footer {
+      padding: 28px;
+      text-align: center;
+      color: rgba(0, 0, 0, 0.55);
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1400;
+      animation: fadeIn .3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0, 77, 64, 0.25);
+      text-align: center;
+      animation: popUp .4s ease;
+    }
+
+    @keyframes popUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-card h3 {
+      color: var(--teal-900);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .role-btn {
+      background: var(--mint);
+      border: none;
+      color: var(--teal-900);
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .role-btn:hover {
+      background: var(--teal-700);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .modal-form {
+      display: none;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .modal-form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #d7d7d7;
+    }
+
+    .modal-form button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--teal-800);
+      color: var(--white);
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+  <div class="nav-container">
+    <div class="brand">
+      <h1>Han.AI</h1>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="openModal" class="btn-primary">Login</button>
+    </div>
+  </div>
+</header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <video class="hero-video" autoplay muted loop playsinline>
+          <source src="clinic-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-left">
+          <div class="kicker">AI Medical Transcription</div>
+          <h1>Speak Naturally. Record Perfectly.</h1>
+          <p class="lead">Han.AI listens to clinical notes and converts them into standardized, actionable records — automatically formatting diagnoses, meds, and vitals so clinicians spend less time documenting and more time caring.</p>
+          <a class="btn-primary" href="#">Get a Demo</a>
+          <div class="small-muted">Saves time • Reduces errors • HIPAA-ready integrations</div>
+        </div>
+
+        <div class="hero-right">
+          <img class="doctor" src="doctor.png" alt="Doctor using Han.AI">
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+      <h2>Designed for Clinical Efficiency</h2>
+      <p class="section-desc">Han.AI automates tedious documentation, understands medical context, and ensures every note meets industry standards.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Real-Time Transcription</h3>
+          <p>Converts medical speech to structured text instantly with near-human accuracy.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Smart Formatting</h3>
+          <p>Automatically organizes diagnoses, vitals, and prescriptions into EHR-ready fields.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Secure & Compliant</h3>
+          <p>HIPAA-grade encryption and privacy-first design keep patient data safe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="analytics">
+      <h3>Smart Analytics with Standardized Records</h3>
+      <p class="section-desc" style="color:#E0F2F1;">Gain insight from structured medical data. Han.AI analyzes patterns, highlights risks, and improves decision-making through adaptive AI dashboards.</p>
+      <div class="analytics-stats">
+        <div>
+          <div class="stat" data-target="100">100%</div>
+          <div class="stat-desc">Transcription Accuracy</div>
+        </div>
+        <div>
+          <div class="stat" data-target="75">75%</div>
+          <div class="stat-desc">Time Saved in Documentation</div>
+        </div>
+        <div>
+          <div class="stat" data-target="40">40+</div>
+          <div class="stat-desc">Integrated EHR Systems</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POTENTIAL -->
+    <section id="potential" class="potential">
+      <h2>Built for the Future of Medicine</h2>
+      <p class="section-desc">Han.AI grows with your institution — from clinics to hospitals — ensuring that your workflows remain efficient, adaptive, and globally connected.</p>
+      <a href="#" class="cta-secondary">Get Early Access</a>
+    </section>
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h3 id="loginTitle">Login As</h3>
+      <div id="roleSelection" class="role-list">
+        <button class="role-btn" data-role="Doctor">Doctor</button>
+        <button class="role-btn" data-role="Medical Staff">Medical Staff</button>
+        <button class="role-btn" data-role="Institution">Institution</button>
+        <button class="role-btn" data-role="Administrator">Administrator</button>
+        <div style="margin-top:8px">
+          <button class="role-btn" id="closeModalSmall" style="background:#fff;border:1px solid #e6e6e6;color:#333">Close</button>
+        </div>
+      </div>
+
+      <form id="loginForm" class="modal-form" autocomplete="off">
+        <label style="font-weight:700;color:var(--teal-900);display:block;margin-bottom:8px" id="roleTitle">Role Login</label>
+        <input id="username" type="text" placeholder="Username" required
+        <input id="password" type="password" placeholder="Password" required />
+        <button type="submit">Log In</button>
+
+        <div style="text-align:center;margin-top:10px;font-size:0.9rem;color:rgba(0,0,0,0.6)">
+          Don't have an account?
+          <a href="#" style="color:var(--teal-800);font-weight:700;text-decoration:none">Sign Up</a>
+        </div>
+
+        <div style="text-align:center;margin-top:8px">
+          <button type="button" id="backToRoles" class="role-btn"
+            style="background:#fff;border:1px solid #e6e6e6;color:#333">Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Han.AI • Built for clinicians. All rights reserved.
+  </footer>
+
+  <script>
+    // =========================
+    // Modal Logic
+    // =========================
+    const openModalBtn = document.getElementById('openModal');
+    const loginModal = document.getElementById('loginModal');
+    const closeModalSmall = document.getElementById('closeModalSmall');
+    const roleButtons = document.querySelectorAll('.role-btn[data-role]');
+    const roleSelection = document.getElementById('roleSelection');
+    const loginForm = document.getElementById('loginForm');
+    const roleTitle = document.getElementById('roleTitle');
+    const backToRoles = document.getElementById('backToRoles');
+
+    let selectedRole = null;
+
+    function showModal() {
+      loginModal.style.display = 'flex';
+      loginModal.setAttribute('aria-hidden', 'false');
+      roleSelection.style.display = 'flex';
+      loginForm.style.display = 'none';
+      setTimeout(() => roleButtons[0]?.focus(), 100);
+    }
+
+    function hideModal() {
+      loginModal.style.display = 'none';
+      loginModal.setAttribute('aria-hidden', 'true');
+      selectedRole = null;
+    }
+
+    openModalBtn?.addEventListener('click', showModal);
+    closeModalSmall?.addEventListener('click', hideModal);
+
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRole = btn.getAttribute('data-role');
+        roleTitle.textContent = selectedRole + ' Login';
+        roleSelection.style.display = 'none';
+        loginForm.style.display = 'block';
+        document.getElementById('username').focus();
+      });
+    });
+
+    backToRoles?.addEventListener('click', () => {
+      roleSelection.style.display = 'flex';
+      loginForm.style.display = 'none';
+    });
+
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) hideModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && loginModal.style.display === 'flex') hideModal();
+    });
+
+    // Redirect logic per role
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (selectedRole === 'Doctor') window.location.href = 'provider.html';
+      else if (selectedRole === 'Medical Staff') window.location.href = 'provider.html';
+      else if (selectedRole === 'Institution') window.location.href = 'provider.html';
+      else if (selectedRole === 'Administrator') window.location.href = 'provider.html';
+      else hideModal();
+    });
+
+    // =========================
+    // Hero Animation
+    // =========================
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroCard = document.querySelector('.hero-card');
+      if (heroCard) {
+        heroCard.style.opacity = 0;
+        heroCard.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          heroCard.style.transition = 'opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1)';
+          heroCard.style.opacity = 1;
+          heroCard.style.transform = 'translateY(0)';
+        }, 120);
+      }
+    });
+
+    // =========================
+    // Stats Counter Animation
+    // =========================
+    const stats = document.querySelectorAll('.stat');
+
+    function animateCounters() {
+      stats.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-target'));
+        let count = 0;
+        const speed = 25;
+        const increment = target / 80; // duration control
+
+        const updateCount = () => {
+          if (count < target) {
+            count += increment;
+            stat.textContent = Math.floor(count) + (target >= 100 ? '%' : '+');
+            requestAnimationFrame(updateCount);
+          } else {
+            stat.textContent = target + (target >= 100 ? '%' : '+');
+          }
+        };
+        updateCount();
+      });
+    }
+
+    // Trigger counter when analytics section enters view
+    const analyticsSection = document.getElementById('analytics');
+    let countersStarted = false;
+    window.addEventListener('scroll', () => {
+      const rect = analyticsSection.getBoundingClientRect();
+      if (!countersStarted && rect.top < window.innerHeight * 0.8) {
+        countersStarted = true;
+        animateCounters();
+      }
+    });
+  </script>
+</body>
+</html>

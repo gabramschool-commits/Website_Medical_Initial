@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Standardized Records</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007373;
+      color: #fff;
+      padding: 20px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .back-btn {
+      background: #fff;
+      color: #007373;
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .container {
+      padding: 30px 50px;
+      position: relative;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: #007373;
+      color: #fff;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .category {
+      background: #e0e0e0;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      padding: 2px 4px;
+      color: #333;
+    }
+
+    input[type="text"]:focus {
+      outline: 1px solid #007373;
+      background: #f0f8ff;
+    }
+
+    /* Floating Button Group */
+    .floating-btns {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    .update-btn, .chatbot-btn {
+      padding: 15px 20px;
+      background: #007373;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .update-btn:hover, .chatbot-btn:hover {
+      background: #0d367a;
+      transform: translateY(-2px);
+    }
+
+    .chatbot-btn {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* Chatbot window */
+    .chatbot-window {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 320px;
+      max-height: 400px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #007373;
+      color: #fff;
+      padding: 10px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .chat-msg {
+      margin: 5px 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+
+    .user-msg {
+      background: #007373;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .bot-msg {
+      background: #f1f1f1;
+      color: #333;
+      align-self: flex-start;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 1rem;
+    }
+
+    .chat-input button {
+      background: #007373;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .chat-input input:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="record.html" class="back-btn">Back</a>
+    <h1>Standardized Patient Records</h1>
+    <div style="width:80px;"></div>
+  </header>
+
+<div class="container"> <table> <tr class="category"><td colspan="3">Patient</td></tr> <tr><td>Patient ID</td><td></td><td><input type="text" value="P20250922-001"></td></tr> <tr><td>Name</td><td></td><td><input type="text" value="Maria Santos"></td></tr> <tr><td>Age</td><td></td><td><input type="text" value="52"></td></tr> <tr><td>Sex</td><td></td><td><input type="text" value="Female"></td></tr> <tr class="category"><td colspan="3">Encounter</td></tr> <tr><td>Encounter ID</td><td></td><td><input type="text" value="E20250922-101"></td></tr> <tr><td>Date & Time</td><td></td><td><input type="text" value="2025-09-22 09:45"></td></tr> <tr><td>Chief Complaint</td><td></td><td><input type="text" value="Dizziness for 2 days"></td></tr> <tr class="category"><td colspan="3">History</td></tr> <tr><td>Present Illness</td><td></td><td><input type="text" value="Sudden episodes of dizziness when standing, mild headache, no chest pain, no LOC"></td></tr> <tr><td>Past Medical History</td><td></td><td><input type="text" value="Hypertension (10 years), Type 2 Diabetes Mellitus (5 years)"></td></tr> <tr><td>Medications</td><td></td><td><input type="text" value="Metformin 500mg BID, Amlodipine 10mg OD"></td></tr> <tr><td>Allergies</td><td></td><td><input type="text" value="None"></td></tr> <tr><td>Social History</td><td></td><td><input type="text" value="Non-smoker, light daily walking"></td></tr> <tr class="category"><td colspan="3">Examination</td></tr> <tr><td>Vitals</td><td></td><td><input type="text" value="BP: 150/95, HR: 88, Temp: 36.8°C, Weight: 72kg, Height: 158cm, BMI: 28.8"></td></tr> <tr><td>Physical Findings</td><td></td><td><input type="text" value="Mild unsteadiness on standing, otherwise normal neuro exam"></td></tr> <tr class="category"><td colspan="3">Investigations</td></tr> <tr><td>Test 1</td><td></td><td><input type="text" value="FBS — 160 mg/dL (Completed)"></td></tr> <tr><td>Test 2</td><td></td><td><input type="text" value="HbA1c — Pending"></td></tr> <tr><td>Test 3</td><td></td><td><input type="text" value="ECG — Ordered"></td></tr> <tr class="category"><td colspan="3">Assessment</td></tr> <tr><td>Primary Diagnosis</td><td></td><td><input type="text" value="Hypertension, uncontrolled"></td></tr> <tr><td>Secondary Diagnosis</td><td></td><td><input type="text" value="Type 2 Diabetes Mellitus"></td></tr> <tr><td>Differentials</td><td></td><td><input type="text" value="Postural hypotension, Medication side effect"></td></tr> <tr class="category"><td colspan="3">Plan</td></tr> <tr><td>Medications</td><td></td><td><input type="text" value="Metformin 500mg BID, Amlodipine 10mg → 5mg BID"></td></tr> <tr><td>Lifestyle Advice</td><td></td><td><input type="text" value="Monitor BP at home, Reduce salt intake, Regular exercise"></td></tr> <tr><td>Ordered Tests</td><td></td><td><input type="text" value="HbA1c, ECG"></td></tr> <tr><td>Follow-Up</td><td></td><td><input type="text" value="2 weeks"></td></tr> </table> </div>
+  <!-- Floating buttons -->
+  <div class="floating-btns">
+    <button class="chatbot-btn" onclick="toggleChatbot()">💬</button>
+    <button class="update-btn" onclick="updateRecords()">Update Records</button>
+  </div>
+
+  <!-- Chatbot window -->
+  <div class="chatbot-window" id="chatWindow">
+    <div class="chat-header">
+      Decision Support
+      <span style="cursor:pointer;" onclick="toggleChatbot()">✖</span>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type a question...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function updateRecords() {
+      window.location.href = "records-database.html";
+    }
+
+    function toggleChatbot() {
+      const chatWindow = document.getElementById("chatWindow");
+      chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      const chatBody = document.getElementById("chatBody");
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Add user message
+      const userMsg = document.createElement("div");
+      userMsg.className = "chat-msg user-msg";
+      userMsg.textContent = text;
+      chatBody.appendChild(userMsg);
+
+      // Bot reply (simple rule-based)
+      const botMsg = document.createElement("div");
+      botMsg.className = "chat-msg bot-msg";
+      if (text.toLowerCase().includes("dizzy") || text.toLowerCase().includes("dizziness")) {
+        botMsg.textContent = "Consider checking BP and ordering an ECG.";
+      } else if (text.toLowerCase().includes("diabetes") || text.toLowerCase().includes("dm")) {
+        botMsg.textContent = "Recommend HbA1c and FBS monitoring.";
+      } else if (text.toLowerCase().includes("headache")) {
+        botMsg.textContent = "Check neurological exam and BP control.";
+      } else {
+        botMsg.textContent = "Suggestion: Order baseline labs (CBC, FBS, ECG) and review patient history.";
+      }
+      chatBody.appendChild(botMsg);
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

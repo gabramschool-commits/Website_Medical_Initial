@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>John Doe - Records</title>
+  <style>
+    :root {
+      --teal-dark: #006d6d;
+      --teal-medium: #008080;
+      --teal-light: #a8e6e6;
+      --teal-bg: #f0fafa;
+      --accent: #0f9898;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: var(--teal-bg);
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 270px;
+      background: var(--teal-dark);
+      color: var(--white);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 4px 0 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar h1 {
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .sidebar nav a {
+      display: block;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar nav a:hover {
+      background: var(--accent);
+    }
+
+    .back-btn {
+      background: var(--teal-medium);
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 40px 60px;
+      background: var(--teal-bg);
+      overflow-y: auto;
+    }
+
+    h2 {
+      color: var(--teal-dark);
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .record-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      border-left: 6px solid var(--teal-medium);
+      transition: transform 0.2s ease;
+      animation: slideUp 0.4s ease;
+    }
+
+    .record-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .record-card h3 {
+      margin-top: 0;
+      color: var(--teal-dark);
+      font-size: 1.3rem;
+    }
+
+    .record-card p {
+      margin: 8px 0;
+      font-size: 1rem;
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h1>Han.AI</h1>
+      <nav>
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="patients.html">👥 Patients</a>
+        <a href="appointments.html">📅 Appointments</a>
+        <a href="prescriptions.html">💊 Prescriptions</a>
+        <a href="soap.html">🩺 SOAP Notes</a>
+        <a href="records.html" style="background: var(--accent);">📁 Records</a>
+        <a href="provider.html">👨‍⚕️ Provider Info</a>
+      </nav>
+    </div>
+    <button class="back-btn" onclick="window.location.href='john-doe.html'">← Back</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>John Doe - Records</h2>
+    <div class="records-grid">
+      <div class="record-card">
+        <h3>05/10/2024</h3>
+        <p><strong>Condition:</strong> Flu</p>
+        <p><strong>Treatment:</strong> Antiviral Medication</p>
+        <p><strong>Notes:</strong> Recovered fully</p>
+      </div>
+
+      <div class="record-card">
+        <h3>01/12/2023</h3>
+        <p><strong>Condition:</strong> Seasonal Allergy</p>
+        <p><strong>Treatment:</strong> Antihistamines</p>
+        <p><strong>Notes:</strong> Preventive care advised</p>
+      </div>
+
+      <div class="record-card">
+        <h3>07/08/2022</h3>
+        <p><strong>Condition:</strong> Gastritis</p>
+        <p><strong>Treatment:</strong> Proton Pump Inhibitors</p>
+        <p><strong>Notes:</strong> Lifestyle modification recommended</p>
+      </div>
+
+      <div class="record-card">
+        <h3>03/02/2021</h3>
+        <p><strong>Condition:</strong> Hypertension</p>
+        <p><strong>Treatment:</strong> Amlodipine</p>
+        <p><strong>Notes:</strong> Continue monitoring BP</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

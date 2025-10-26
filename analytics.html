@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Analytics Dashboard - Datasets</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --teal-dark:#006d6d;
+      --teal-medium:#008080;
+      --teal-light:#a8e6e6;
+      --accent:#0f9898;
+      --white:#ffffff;
+      --bg:#f9fdfd;
+      --muted:#5a6b6b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Segoe UI",Arial,sans-serif;
+      display:flex;
+      min-height:100vh;
+      background:var(--bg);
+      color:var(--muted);
+      overflow:hidden;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      width:270px;
+      background:var(--teal-dark);
+      color:var(--white);
+      padding:28px 22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:4px 0 12px rgba(0,0,0,0.12);
+      gap:12px;
+    }
+    .sidebar h1{font-size:1.8rem;text-align:center;margin-bottom:10px}
+    .sidebar nav a{
+      display:block;color:var(--white);text-decoration:none;
+      padding:10px 14px;border-radius:8px;margin:8px 0;font-weight:600;
+      transition:background .18s ease;
+    }
+    .sidebar nav a:hover,
+    .sidebar nav a.active{background:var(--accent)}
+    .back-btn{
+      background:var(--teal-medium);color:var(--white);
+      border:none;padding:10px;border-radius:8px;font-weight:700;
+      cursor:pointer;
+    }
+
+    /* Main area */
+    .main-content{
+      flex:1;padding:28px 36px;overflow:auto;background:var(--bg);
+    }
+    h2{color:var(--teal-dark);font-size:1.6rem;text-align:left;margin-bottom:18px}
+
+    /* Chart grid - medium cards */
+    .chart-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--white);border-radius:12px;padding:14px 16px;
+      box-shadow:0 6px 18px rgba(14,36,36,0.06);border-left:6px solid var(--teal-medium);
+      transition:transform .14s ease;
+      display:flex;flex-direction:column;
+    }
+    .card:hover{transform:translateY(-4px)}
+    .card h3{margin:0 0 8px 0;color:var(--teal-dark);font-size:1rem}
+
+    /* fixed medium canvas area to keep charts consistent */
+    .chart-wrap{
+      width:100%;
+      height:260px; /* medium size */
+      position:relative;
+    }
+    canvas{width:100%!important;height:100%!important;display:block}
+
+    .insights{
+      display:flex;gap:16px;margin-top:18px;align-items:flex-start;
+    }
+    .insights .panel{
+      flex:1;padding:14px;border-radius:10px;background:var(--teal-light);
+      color:var(--teal-dark);box-shadow:0 6px 16px rgba(0,0,0,0.06);
+    }
+    .insights .panel h4{margin-bottom:8px;font-size:1rem}
+
+    footer{margin-top:26px;text-align:center;color:#7e8b8b;font-size:0.9rem}
+
+    /* Responsive behaviour */
+    @media (max-width:980px){
+      .chart-grid{grid-template-columns:1fr}
+      .sidebar{width:220px}
+      .main-content{padding:20px}
+    }
+    @media (max-width:600px){
+      body{flex-direction:column}
+      .sidebar{width:100%;flex-direction:row;gap:8px;padding:12px;align-items:center}
+      .main-content{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h1>HANAI</h1>
+      <nav>
+        <a href="provider.html">🏠 Dashboard</a>
+        <a href="patients.html">👥 Patients</a>
+        <a href="appointments.html">📅 Appointments</a>
+        <a href="prescriptions.html">💊 Prescriptions</a>
+        <a href="soap.html">🩺 SOAP Notes</a>
+        <a href="datasets.html" class="active">📊 Datasets</a>
+        <a href="provider.html">👨‍⚕️ Provider</a>
+      </nav>
+    </div>
+    <button class="back-btn" onclick="location.href='provider.html'">← Back</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <h2>Analytics & Datasets — Smart Insights</h2>
+
+    <div class="chart-grid">
+      <div class="card">
+        <h3>Patient Visits — Last 6 months</h3>
+        <div class="chart-wrap"><canvas id="visitsChart"></canvas></div>
+        <small style="color:#6d8c8c;margin-top:8px">Monthly active visits — animated draw</small>
+      </div>
+
+      <div class="card">
+        <h3>Medication Usage — Last 6 months</h3>
+        <div class="chart-wrap"><canvas id="medsChart"></canvas></div>
+        <small style="color:#6d8c8c;margin-top:8px">Top medications (counts) — animated growth</small>
+      </div>
+
+      <div class="card" style="grid-column: 1 / -1;">
+        <h3>Top Diagnoses (composition)</h3>
+        <div class="chart-wrap"><canvas id="diagChart"></canvas></div>
+        <small style="color:#6d8c8c;margin-top:8px">Proportional breakdown</small>
+      </div>
+    </div>
+
+    <div class="insights">
+      <div class="panel">
+        <h4>Smart Insights</h4>
+        <p><strong>Visits rising:</strong> Notable increase in Oct — consider expanding triage hours or telehealth capacity.</p>
+        <p><strong>Medication pressure:</strong> Amlodipine & Metformin account for the most prescriptions; check supply and adherence outreach.</p>
+      </div>
+      <div class="panel">
+        <h4>Actionable Suggestions</h4>
+        <p><strong>Reminder campaigns:</strong> Send automated refill reminders to chronic med patients — reduces interruptions.</p>
+        <p><strong>Data flag:</strong> If visits continue >15% month-over-month, trigger a capacity review alert.</p>
+      </div>
+    </div>
+
+    <footer>&copy; 2025 HANAI Medical Access Portal</footer>
+  </div>
+
+  <script>
+    // Use built-in Chart.js animations but keep them smooth and modest so they won't lag
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins:{
+        legend:{position:'bottom',labels:{color:'#006d6d'}},
+        tooltip:{backgroundColor:'#0f9898',titleColor:'#fff',bodyColor:'#fff'}
+      },
+      scales:{
+        x:{ticks:{color:'#006d6d'},grid:{display:false}},
+        y:{ticks:{color:'#006d6d'},grid:{color:'rgba(0,128,128,0.06)'}}
+      }
+    };
+
+    // Patient Visits - line
+    const visitsCtx = document.getElementById('visitsChart').getContext('2d');
+    const visitsLabels = ['June','July','Aug','Sept','Oct','Nov'];
+    const visitsData = [120,150,190,240,310,360];
+
+    const visitsChart = new Chart(visitsCtx, {
+      type: 'line',
+      data: {
+        labels: visitsLabels,
+        datasets: [{
+          label: 'Patient Visits',
+          data: visitsData,
+          borderColor: '#008080',
+          backgroundColor: 'rgba(0,128,128,0.12)',
+          fill: true,
+          tension: 0.32,
+          pointRadius: 5,
+          pointBackgroundColor: '#0f9898'
+        }]
+      },
+      options: Object.assign({}, commonOptions, {
+        animation: { duration: 1000, easing: 'easeOutQuart' }
+      })
+    });
+
+    // Medication Usage - bar
+    const medsCtx = document.getElementById('medsChart').getContext('2d');
+    const medsLabels = ['Amlodipine','Metformin','Losartan','Cetirizine','Atorvastatin'];
+    const medsData = [90,75,65,40,30];
+
+    const medsChart = new Chart(medsCtx, {
+      type: 'bar',
+      data: {
+        labels: medsLabels,
+        datasets: [{
+          label: 'Prescription Count',
+          data: medsData,
+          backgroundColor: [
+            'rgba(0,128,128,0.95)',
+            'rgba(15,152,152,0.95)',
+            'rgba(0,109,109,0.90)',
+            'rgba(102,204,204,0.85)',
+            'rgba(168,230,230,0.85)'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: Object.assign({}, commonOptions, {
+        animation: { duration: 1000, easing: 'easeOutQuart' },
+        scales: { y: { beginAtZero: true } }
+      })
+    });
+
+    // Diagnoses - doughnut
+    const diagCtx = document.getElementById('diagChart').getContext('2d');
+    const diagChart = new Chart(diagCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Hypertension','Diabetes','Flu','Allergy','Asthma'],
+        datasets: [{
+          data: [35,28,18,12,7],
+          backgroundColor: ['#006d6d','#008080','#0f9898','#a8e6e6','#66cccc'],
+          hoverOffset: 6
+        }]
+      },
+      options: Object.assign({}, commonOptions, {
+        animation: { duration: 900, easing: 'easeOutCubic' },
+        plugins: { legend: { position: 'bottom', labels: { color: '#006d6d' } } }
+      })
+    });
+  </script>
+</body>
+</html>
