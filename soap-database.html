@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>John Doe - SOAP Notes</title>
+  <title>SOAP Notes Database</title>
   <style>
     :root {
       --teal-dark: #006d6d;
@@ -17,12 +17,13 @@
       font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
       background: var(--teal-bg);
-      color: #333;
+      color: #033F3F;
       display: flex;
       min-height: 100vh;
+      overflow: hidden;
     }
 
-    /* Sidebar */
+    /* ==== Sidebar (from John Doe theme) ==== */
     .sidebar {
       width: 270px;
       background: var(--teal-dark);
@@ -53,7 +54,8 @@
       transition: background 0.3s ease;
     }
 
-    .sidebar nav a:hover {
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
       background: var(--accent);
     }
 
@@ -75,95 +77,243 @@
       background: var(--accent);
     }
 
-    /* Main content */
-    .main-content {
+    /* ==== Main Content ==== */
+    main {
       flex: 1;
-      padding: 40px 60px;
-      background: var(--teal-bg);
       overflow-y: auto;
-    }
-
-    h2 {
-      color: var(--teal-dark);
-      margin-bottom: 25px;
-      text-align: center;
-      font-size: 2rem;
-    }
-
-    .soap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 25px;
-    }
-
-    .soap-card {
+      padding: 40px 60px;
       background: var(--white);
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      padding: 20px;
-      border-left: 6px solid var(--teal-medium);
-      transition: transform 0.2s ease;
-      animation: slideUp 0.4s ease;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      box-shadow: inset 2px 0 10px rgba(0,0,0,0.05);
     }
 
-    .soap-card:hover {
-      transform: translateY(-5px);
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
     }
 
-    .soap-card h3 {
-      margin-top: 0;
+    header h1 {
+      font-size: 2rem;
       color: var(--teal-dark);
-      font-size: 1.3rem;
+      margin: 0;
+      font-weight: 700;
     }
 
-    .soap-card section {
-      margin-bottom: 10px;
+    /* ==== Search Bar ==== */
+    .search-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-container input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
       font-size: 1rem;
     }
 
-    @keyframes slideUp {
-      from {opacity: 0; transform: translateY(20px);}
-      to {opacity: 1; transform: translateY(0);}
+    .add-btn {
+      background: var(--teal-medium);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--teal-dark);
+    }
+
+    /* ==== Table ==== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e0f2f1;
+    }
+
+    th {
+      background: var(--teal-medium);
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+      background: var(--teal-light);
+    }
+
+    td a {
+      color: var(--teal-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    /* ==== Scrollbar ==== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--teal-medium);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* ==== Responsive ==== */
+    @media (max-width: 850px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 15px;
+      }
+
+      .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .sidebar h1, .back-btn {
+        display: none;
+      }
+
+      main {
+        border-radius: 0;
+        padding: 25px 20px;
+      }
     }
   </style>
 </head>
+
 <body>
   <!-- Sidebar -->
   <div class="sidebar">
     <div>
-      <h1>Han.AI</h1>
+      <h1>HAN.AI</h1>
       <nav>
-        <a href="dashboard.html">🏠 Dashboard</a>
-        <a href="patients.html">👥 Patients</a>
-        <a href="appointments.html">📅 Appointments</a>
-        <a href="prescriptions.html">💊 Prescriptions</a>
-        <a href="soap.html" style="background: var(--accent);">🩺 SOAP Notes</a>
-        <a href="provider.html">👨‍⚕️ Provider Info</a>
+        <a href="provider.html">🏠 Dashboard</a>
+        <a href="prescription-database.html">💊 Prescriptions</a>
+        <a href="soap-database.html" class="active">🩺 SOAP Notes</a>
+        <a href="discharge-database.html">📋 Discharge Summaries</a>
+        <a href="records-database.html">📂 Records</a>
+        <a href="record.html">🎙️ Voice Recorder</a>
       </nav>
     </div>
     <button class="back-btn" onclick="window.location.href='john-doe.html'">← Back</button>
   </div>
 
   <!-- Main Content -->
-  <div class="main-content">
-    <h2>John Doe - SOAP Notes</h2>
-    <div class="soap-grid">
-      <div class="soap-card">
-        <h3>05/10/2024</h3>
-        <section><strong>S:</strong> Patient reports dizziness</section>
-        <section><strong>O:</strong> BP 130/80, HR 78 bpm</section>
-        <section><strong>A:</strong> Orthostatic dizziness</section>
-        <section><strong>P:</strong> CBC ordered, hydration advice</section>
-      </div>
+  <main>
+    <header>
+      <h1>SOAP Notes Database</h1>
+      <div style="width:120px;"></div>
+    </header>
 
-      <div class="soap-card">
-        <h3>01/12/2023</h3>
-        <section><strong>S:</strong> Allergic rhinitis</section>
-        <section><strong>O:</strong> Nasal congestion, watery eyes</section>
-        <section><strong>A:</strong> Seasonal allergy</section>
-        <section><strong>P:</strong> Antihistamines prescribed</section>
-      </div>
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" id="searchBar" placeholder="Search by patient name, date, or ID...">
+      <button class="add-btn" id="addNewBtn">➕ New SOAP Note</button>
     </div>
-  </div>
+
+    <!-- Table -->
+    <table id="soapTable">
+      <thead>
+        <tr>
+          <th>Patient ID</th>
+          <th>Patient Name</th>
+          <th>Date</th>
+          <th>Assessment</th>
+          <th>Doctor</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>P20250922-001</td>
+          <td>Maria Santos</td>
+          <td>2025-10-20</td>
+          <td>Orthostatic dizziness</td>
+          <td>Dr. Juan Dela Cruz</td>
+          <td><a href="soap.html">View</a></td>
+        </tr>
+        <tr>
+          <td>P20250922-002</td>
+          <td>Jose Ramirez</td>
+          <td>2025-10-21</td>
+          <td>Hypertension monitoring</td>
+          <td>Dr. Angela Lim</td>
+          <td><a href="soap.html">View</a></td>
+        </tr>
+        <tr>
+          <td>P20250922-003</td>
+          <td>Ana Dizon</td>
+          <td>2025-10-23</td>
+          <td>Respiratory infection</td>
+          <td>Dr. Mark Reyes</td>
+          <td><a href="soap.html">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      &copy; 2025 Han.AI — SOAP Notes Database
+    </footer>
+  </main>
+
+  <script>
+    // 🔍 Search Filter
+    const searchBar = document.getElementById("searchBar");
+    const tableRows = document.querySelectorAll("#soapTable tbody tr");
+    searchBar.addEventListener("keyup", () => {
+      const searchTerm = searchBar.value.toLowerCase();
+      tableRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? "" : "none";
+      });
+    });
+
+    // ➕ Add New Button
+    document.getElementById("addNewBtn").addEventListener("click", () => {
+      alert("Redirecting to SOAP Note creation form...");
+      window.location.href = "soap.html";
+    });
+  </script>
 </body>
 </html>

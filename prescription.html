@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Prescription</title>
+  <title>Prescription | HAN.AI</title>
   <style>
     :root {
-      --teal-dark: #0B6464;
-      --teal-medium: #17A2A2;
-      --teal-light: #A8E6E6;
-      --teal-bg: #F3FAFA;
+      --teal-dark: #006d6d;
+      --teal-medium: #008080;
+      --teal-light: #a8e6e6;
+      --teal-bg: #f0fafa;
+      --accent: #0f9898;
+      --white: #ffffff;
     }
 
     body {
@@ -21,42 +23,71 @@
       overflow: hidden;
     }
 
-    /* Sidebar */
+    /* ==== Sidebar ==== */
     .sidebar {
-      width: 240px;
+      width: 270px;
       background: var(--teal-dark);
-      color: #fff;
+      color: var(--white);
+      padding: 30px 20px;
       display: flex;
       flex-direction: column;
-      padding: 20px;
-      box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+      justify-content: space-between;
+      box-shadow: 4px 0 10px rgba(0, 0, 0, 0.15);
     }
 
-    .sidebar h2 {
+    .sidebar h1 {
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 35px;
       text-align: center;
-      margin-bottom: 30px;
-      font-weight: 600;
-      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
-    .nav-link {
-      color: #fff;
+    .sidebar nav a {
+      display: block;
+      color: var(--white);
       text-decoration: none;
-      padding: 12px 15px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      transition: background 0.3s ease;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 8px;
+      transition: background 0.3s ease, transform 0.2s;
     }
 
-    .nav-link:hover, .nav-link.active {
+    .sidebar nav a:hover {
+      background: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .sidebar nav a.active {
+      background: var(--accent);
+      font-weight: 600;
+    }
+
+    .back-btn {
       background: var(--teal-medium);
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
     }
 
-    /* Main Content */
+    .back-btn:hover {
+      background: var(--accent);
+    }
+
+    /* ==== Main Content ==== */
     main {
       flex: 1;
       overflow-y: auto;
-      padding: 40px;
+      padding: 40px 60px;
       background: #fff;
       border-top-left-radius: 20px;
       border-bottom-left-radius: 20px;
@@ -66,33 +97,28 @@
 
     header {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       margin-bottom: 30px;
+      border-bottom: 2px solid var(--teal-light);
+      padding-bottom: 10px;
     }
 
     header h1 {
-      font-size: 1.8rem;
+      font-size: 2rem;
       color: var(--teal-dark);
       margin: 0;
+      font-weight: 700;
     }
 
-    .back-btn {
-      background: var(--teal-medium);
-      color: #fff;
-      padding: 8px 15px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.3s ease;
+    h2 {
+      color: var(--teal-medium);
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
     }
 
-    .back-btn:hover {
-      background: var(--teal-light);
-      color: var(--teal-dark);
-    }
-
-    /* Prescription Cards */
+    /* ==== Prescription Sections ==== */
     section {
       background: #fdfdfd;
       border: 1px solid #dbecec;
@@ -106,6 +132,7 @@
     section h3 {
       margin-top: 0;
       color: var(--teal-dark);
+      font-size: 1.3rem;
     }
 
     ul {
@@ -132,7 +159,7 @@
       margin-top: 30px;
     }
 
-    /* Floating Buttons */
+    /* ==== Floating Buttons ==== */
     .floating-buttons {
       position: fixed;
       bottom: 30px;
@@ -173,7 +200,7 @@
       background: var(--teal-dark);
     }
 
-    /* Responsive */
+    /* ==== Responsive ==== */
     @media (max-width: 768px) {
       body {
         flex-direction: column;
@@ -199,23 +226,27 @@
 
   <!-- Sidebar -->
   <div class="sidebar">
-    <h2>Medical Portal</h2>
-    <a href="john-doe.html" class="nav-link">🏠 Dashboard</a>
-    <a href="record.html" class="nav-link">📋 Records</a>
-    <a href="soap.html" class="nav-link">🧾 SOAP Notes</a>
-    <a href="prescription.html" class="nav-link active">💊 Prescription</a>
-    <a href="logout.html" class="nav-link">🚪 Logout</a>
+    <div>
+      <h1>HAN.AI</h1>
+      <nav>
+        <a href="provider.html">🏠 Dashboard</a>
+        <a href="prescription-database.html" class="active">💊 Prescriptions</a>
+        <a href="soap-database.html">🩺 SOAP Notes</a>
+        <a href="discharge-database.html">📋 Discharge Summaries</a>
+        <a href="records-database.html">📂 Records</a>
+        <a href="record.html">🎙️ Voice Recorder</a>
+      </nav>
+    </div>
+    <button class="back-btn" onclick="window.location.href='john-doe.html'">← Back</button>
   </div>
 
   <!-- Main -->
   <main>
     <header>
-      <a href="record.html" class="back-btn">← Back</a>
       <h1>Prescription</h1>
-      <div style="width:80px;"></div>
     </header>
 
-    <h2 style="color:var(--teal-medium); text-align:center;">Patient: Maria Santos</h2>
+    <h2>Patient: Maria Santos</h2>
 
     <section>
       <h3>Patient Information</h3>
@@ -243,7 +274,7 @@
     </section>
 
     <footer>
-      &copy; 2025 Medical Access Portal
+      &copy; 2025 HAN.AI Medical Portal
     </footer>
 
     <!-- Floating Buttons -->
@@ -257,7 +288,6 @@
     const editBtn = document.getElementById("editBtn");
     const updateBtn = document.getElementById("updateBtn");
     const editableFields = document.querySelectorAll("section p, section li");
-
     let isEditable = false;
 
     editBtn.addEventListener("click", () => {

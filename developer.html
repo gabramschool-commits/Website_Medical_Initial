@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Developer Mode — HAN.AI</title>
+  <style>
+    :root {
+      --teal-700: #00897B;
+      --teal-800: #00796B;
+      --teal-900: #004D40;
+      --mint: #E0F2F1;
+      --white: #ffffff;
+      --text: #002B27;
+      --gray: #F7F9F8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system;
+      background: var(--gray);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--teal-800), var(--teal-900));
+      color: #fff;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    a.back {
+      color: #B2DFDB;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid #B2DFDB;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    a.back:hover {
+      background: #B2DFDB;
+      color: var(--teal-900);
+    }
+
+    .hero {
+      background: linear-gradient(120deg, rgba(0, 137, 123, 0.9), rgba(0, 121, 107, 0.75)),
+                  url('dev-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 120px 10%;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 720px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    section {
+      padding: 80px 10%;
+      background: var(--white);
+    }
+
+    h3 {
+      color: var(--teal-900);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--gray);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+
+    .cta {
+      display: inline-block;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--teal-700), var(--teal-900));
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(0, 77, 64, 0.25);
+      transition: all .3s ease;
+    }
+    .cta:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, var(--teal-800), #003D35);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: var(--gray);
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>HAN.AI Developer Mode</h1>
+    <a href="index.html" class="back">← Back to Main</a>
+  </header>
+
+  <div class="hero">
+    <h2>Empowering Hospital IT Teams</h2>
+    <p>Integrate HAN.AI’s transcription, NLP, and analytics modules directly into your own systems.  
+    For institutions with in-house developers, you can deploy specific AI agents without subscribing to the full platform.</p>
+  </div>
+
+  <section>
+    <h3>Flexible Integration Options</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>🧠 Medical NLP Engine</h4>
+        <p>Deploy our medical-specific natural language model to understand clinical dictations and structure key insights directly into your EMR system.</p>
+      </div>
+      <div class="card">
+        <h4>🎙 Speech-to-Text Core</h4>
+        <p>Integrate HAN.AI’s domain-trained transcription model for fast, accurate, context-aware speech recognition.</p>
+      </div>
+      <div class="card">
+        <h4>📊 Clinical Analytics API</h4>
+        <p>Connect structured medical data to your own dashboards for trend analysis, patient outcomes, and operational intelligence.</p>
+      </div>
+    </div>
+
+    <a href="#" class="cta">Request Developer Access</a>
+  </section>
+
+  <footer>
+    © 2025 HAN.AI • Developer Mode — Designed for institutional innovation.
+  </footer>
+
+</body>
+</html>

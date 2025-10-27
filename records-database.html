@@ -56,7 +56,9 @@
     .sidebar nav a:hover {
       background: var(--accent);
     }
-
+    .sidebar nav a.active {
+      background: var(--accent);
+    }
     .back-btn {
       background: var(--teal-medium);
       border: none;
@@ -131,15 +133,15 @@
   <!-- Sidebar -->
   <div class="sidebar">
     <div>
-      <h1>Han.AI</h1>
+      <h1>HAN.AI</h1>
       <nav>
-        <a href="dashboard.html">🏠 Dashboard</a>
-        <a href="patients.html">👥 Patients</a>
-        <a href="appointments.html">📅 Appointments</a>
-        <a href="prescriptions.html">💊 Prescriptions</a>
-        <a href="soap.html">🩺 SOAP Notes</a>
-        <a href="records.html" style="background: var(--accent);">📁 Records</a>
-        <a href="provider.html">👨‍⚕️ Provider Info</a>
+        <a href="provider.html">🏠 Dashboard</a>
+        <a href="prescription-database.html">💊 Prescriptions</a>
+        <a href="soap-database.html">🩺 SOAP Notes</a>
+        <a href="discharge-database.html">📋 Discharge Summaries</a>
+        <a href="records-database.html" class="active">📂 Records</a>
+        <a href="record.html">🎙️ Voice Recorder</a>
+        
       </nav>
     </div>
     <button class="back-btn" onclick="window.location.href='john-doe.html'">← Back</button>
